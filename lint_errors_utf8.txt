@@ -1,0 +1,217 @@
+
+> placeholder-model-1@0.0.0 lint
+> eslint .
+
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\components\AnalysisSection.tsx
+    7:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   13:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  185:64  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\components\Contact.tsx
+  60:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\components\Dashboard.tsx
+   3:21  error  'Clock' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   6:42  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  22:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\components\Dashboard.tsx:22:5
+  20 |
+  21 |   useEffect(() => {
+> 22 |     fetchUploads();
+     |     ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  23 |   }, []);
+  24 |
+  25 |   const handleDelete = async (id: number) => {  react-hooks/set-state-in-effect
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\components\ThreeViewer.tsx
+   3:31  error  'Environment' is defined but never used     @typescript-eslint/no-unused-vars
+  92:9   error  'rooms' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\components\UploadSection.tsx
+    6:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  103:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\contexts\AuthContext.tsx
+   7:19  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  12:12  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  26:42  error  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  58:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\lib\googleAuth.ts
+  45:33  error  Empty block statement  no-empty
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\DashboardPage.tsx
+  29:5  error  Error: Cannot access variable before it is declared
+
+`fetchBlueprints` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\DashboardPage.tsx:29:5
+  27 |
+  28 |   useEffect(() => {
+> 29 |     fetchBlueprints();
+     |     ^^^^^^^^^^^^^^^ `fetchBlueprints` accessed before it is declared
+  30 |   }, []);
+  31 |
+  32 |   const fetchBlueprints = async () => {
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\DashboardPage.tsx:32:3
+  30 |   }, []);
+  31 |
+> 32 |   const fetchBlueprints = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |     try {
+     | ^^^^^^^^^
+> 34 |       const { data: { session } } = await supabase.auth.getSession();
+     …
+     | ^^^^^^^^^
+> 47 |     }
+     | ^^^^^^^^^
+> 48 |   };
+     | ^^^^^ `fetchBlueprints` is declared here
+  49 |
+  50 |   const stats = {
+  51 |     total: blueprints.length,  react-hooks/immutability
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\HistoryPage.tsx
+   10:13  error  'HardDrive' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   11:24  error  'RotateCw' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   15:11  error  'user' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+   16:48  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+   21:62  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+   24:21  error  Error: Cannot access variable before it is declared
+
+`fetchBlueprints` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\HistoryPage.tsx:24:21
+  22 |   const [showDeleteConfirm, setShowDeleteConfirm] = useState<number | null>(null);
+  23 |
+> 24 |   useEffect(() => { fetchBlueprints(); }, []);
+     |                     ^^^^^^^^^^^^^^^ `fetchBlueprints` accessed before it is declared
+  25 |
+  26 |   const fetchBlueprints = async () => {
+  27 |     try {
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\HistoryPage.tsx:26:3
+  24 |   useEffect(() => { fetchBlueprints(); }, []);
+  25 |
+> 26 |   const fetchBlueprints = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 27 |     try {
+     | ^^^^^^^^^
+> 28 |       const { data: { session } } = await supabase.auth.getSession();
+     …
+     | ^^^^^^^^^
+> 41 |     }
+     | ^^^^^^^^^
+> 42 |   };
+     | ^^^^^ `fetchBlueprints` is declared here
+  43 |
+  44 |   const filteredBlueprints = blueprints.filter(bp => {
+  45 |     const matchesSearch = bp.original_name.toLowerCase().includes(searchQuery.toLowerCase());  react-hooks/immutability
+   68:43  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+   85:49  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+  266:78  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\LandingPage.tsx
+  5:48  error  'Cpu' is defined but never used   @typescript-eslint/no-unused-vars
+  6:41  error  'Star' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\Login.tsx
+  30:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\MyDashboard.tsx
+    8:57   error  'RotateCw' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+   15:48   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+   20:62   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+   31:9    error  'getAuthHeaders' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+   32:32   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+   55:21   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\MyDashboard.tsx:55:21
+  53 |   };
+  54 |
+> 55 |   useEffect(() => { fetchBlueprints(); }, []);
+     |                     ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  56 |
+  57 |   const filteredBlueprints = useMemo(() => {
+  58 |     return blueprints.filter((bp) => {  react-hooks/set-state-in-effect
+  115:19   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+  138:43   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+  155:49   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+  426:78   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+  486:61   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+  486:100  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\ProfilePage.tsx
+    7:44  error  'Clock' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+    8:32  error  'Edit2' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+    8:39  error  'Save' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+    8:45  error  'X' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   13:48  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-explicit-any
+   14:10  error  'loading' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   19:5   error  Error: Cannot access variable before it is declared
+
+`fetchBlueprints` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\ProfilePage.tsx:19:5
+  17 |
+  18 |   useEffect(() => {
+> 19 |     fetchBlueprints();
+     |     ^^^^^^^^^^^^^^^ `fetchBlueprints` accessed before it is declared
+  20 |   }, []);
+  21 |
+  22 |   const fetchBlueprints = async () => {
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\ProfilePage.tsx:22:3
+  20 |   }, []);
+  21 |
+> 22 |   const fetchBlueprints = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 23 |     try {
+     | ^^^^^^^^^
+> 24 |       const { data: { session } } = await supabase.auth.getSession();
+     …
+     | ^^^^^^^^^
+> 37 |     }
+     | ^^^^^^^^^
+> 38 |   };
+     | ^^^^^ `fetchBlueprints` is declared here
+  39 |
+  40 |   const stats = {
+  41 |     total: blueprints.length,  react-hooks/immutability
+  122:78  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\Register.tsx
+  41:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\src\pages\UploadPage.tsx
+    4:18  error  'AnimatePresence' is defined but never used  @typescript-eslint/no-unused-vars
+    9:11  error  'FileImage' is defined but never used        @typescript-eslint/no-unused-vars
+   10:24  error  'RotateCw' is defined but never used         @typescript-eslint/no-unused-vars
+   10:34  error  'ArrowRight' is defined but never used       @typescript-eslint/no-unused-vars
+   16:11  error  'user' is assigned a value but never used    @typescript-eslint/no-unused-vars
+   27:54  error  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+   28:52  error  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+  106:19  error  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+  330:59  error  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+
+C:\Users\deeba\OneDrive\agon-agent_1-bc3ba455 (2) project 1\vite.config.ts
+   9:5   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  12:11  error  Empty block statement                                                                                                no-empty
+
+✖ 61 problems (61 errors, 0 warnings)
+
